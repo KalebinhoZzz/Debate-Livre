@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Debate Livre - Tópicos e Comentários</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Poppins:wght@300;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: "Orbitron", "Poppins", sans-serif;
+    }
+    body {
+      background: #100016;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      display: flex;
+      width: 90%;
+      max-width: 1100px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      box-shadow: 0 0 150px rgba(226,175,255,0.276);
+      overflow: hidden;
+      height: 80vh;
+    }
+    .sidebar {
+      width: 320px;
+      background-color: rgba(0,0,0,0.3);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      border-right: 2px solid rgba(255,255,255,0.1);
+    }
+    /* Removido h2 “Selecione Tópico” */
+    .sidebar h2 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      font-weight: 600;
+      color: #fff;
+    }
+    input[type="text"], select {
+      width: 100%;
+      padding: 10px 15px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255,255,255,0.1);
+      color: white;
+      font-size: 16px;
+    }
+    input[type="text"]::placeholder {
+      color: #ccc;
+    }
+    button {
+      background: linear-gradient(to right, #b133ff, #ff4dd2);
+      border: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-bottom: 20px;
+    }
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #8b00b9;
+    }
+    .populares {
+      flex: 1;
+      overflow-y: auto;
+    }
+    .populares h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #ff4dd2;
+    }
+    .populares ul {
+      list-style: none;
+      padding-left: 0;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    .populares li {
+      background: rgba(255,255,255,0.07);
+      margin-bottom: 10px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .populares li:hover {
+      background: rgba(177,51,255,0.3);
+    }
+    .main {
+      flex: 1;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Removido o h2 “Selecione um tópico para ver os comentários” */
+    .main h2 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      font-weight: 600;
+      color: #fff;
+      text-align: center;
+    }
+    #comentarios {
+      flex: 1;
+      background: rgba(255,255,255,0.07);
+      border-radius: 12px;
+      padding: 15px;
+      overflow-y: auto;
+      margin-bottom: 15px;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    .comentario {
+      background: rgba(255,255,255,0.12);
+      padding: 10px 15px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      word-wrap: break-word;
+      box-shadow: 0 0 10px #b133ff88;
+    }
+    .autor {
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #ff4dd2;
+      font-size: 14px;
+    }
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    textarea {
+      flex: 1;
+      resize: none;
+      border-radius: 12px;
+      border: none;
+      padding: 10px 15px;
+      font-size: 16px;
+      font-family: "Poppins", sans-serif;
+      background: rgba(255,255,255,0.1);
+      color: white;
+      min-height: 60px;
+    }
+    textarea::placeholder {
+      color: #ccc;
+    }
+    form button {
+      flex: 0 0 120px;
+      padding: 12px 15px;
+      font-size: 16px;
+      border-radius: 25px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <h2>Adicionar Tópico</h2>
+      <input type="text" id="novoTopico" placeholder="Novo tópico" />
+      <button id="btnAdicionarTopico">Adicionar</button>
+
+      <input type="text" id="buscaTopicos" placeholder="Buscar tópicos..." />
+
+      <select id="listaTopicos" size="6" style="height:15vh; margin-top: 10px;">
+      </select>
+
+      <div class="populares">
+        <h3>Populares 🔥</h3>
+        <ul id="listaPopulares"></ul>
+      </div>
+    </div>
+
+    <div class="main">
+      <h2 id="tituloTopico"></h2>
+      <div id="comentarios">Selecione um tópico para ver os comentários.</div>
+
+      <form id="formComentario" style="margin-top: auto;">
+        <textarea id="comentarioInput" placeholder="Escreva seu comentário aqui..." required></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCbD9eP8MaNp4XPEXT9qS6poA3KuRTvDUw",
+      authDomain: "debatelivresesi.firebaseapp.com",
+      projectId: "debatelivresesi",
+      storageBucket: "debatelivresesi.appspot.com",
+      messagingSenderId: "685135130618",
+      appId: "1:685135130618:web:f8504c86c74dca60e73e43",
+      measurementId: "G-9BXSHL9WV6",
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    const novoTopicoInput = document.getElementById("novoTopico");
+    const btnAdicionarTopico = document.getElementById("btnAdicionarTopico");
+    const buscaTopicosInput = document.getElementById("buscaTopicos");
+    const listaTopicos = document.getElementById("listaTopicos");
+    const listaPopulares = document.getElementById("listaPopulares");
+    const comentariosDiv = document.getElementById("comentarios");
+    const formComentario = document.getElementById("formComentario");
+    const comentarioInput = document.getElementById("comentarioInput");
+    const tituloTopico = document.getElementById("tituloTopico");
+
+    let topicosCache = [];
+    let topicoAtual = null;
+    let unsubscribeComentarios = null;
+
+    function gerarNomeTemporario() {
+      const nomesBase = [
+        "Astro", "Neo", "Luna", "Zephyr", "Nexus", "Vortex",
+        "Echo", "Nova", "Orion", "Pixel", "Quasar", "Blaze",
+        "Cypher", "Draco", "Falcon", "Ion", "Jinx", "Karma"
+      ];
+      const numero = Math.floor(Math.random() * 10000);
+      return nomesBase[Math.floor(Math.random() * nomesBase.length)] + numero;
+    }
+
+    let nomeUsuario = localStorage.getItem("nomeUsuario");
+    if (!nomeUsuario) {
+      nomeUsuario = gerarNomeTemporario();
+      localStorage.setItem("nomeUsuario", nomeUsuario);
+    }
+
+    async function adicionarTopico() {
+      const nome = novoTopicoInput.value.trim();
+      if (!nome) return alert("Digite um nome para o tópico.");
+
+      const docRef = db.collection("topicos").doc(nome);
+      const doc = await docRef.get();
+      if (doc.exists) return alert("Tópico já existe.");
+
+      await docRef.set({
+        comentarios: [],
+        criadoEm: firebase.firestore.FieldValue.serverTimestamp(),
+        totalComentarios: 0,
+      });
+
+      novoTopicoInput.value = "";
+      await carregarTopicos();
+      await carregarPopulares();
+    }
+
+    async function carregarTopicos() {
+      listaTopicos.innerHTML = '';
+      const snapshot = await db.collection("topicos").orderBy("criadoEm", "desc").get();
+      topicosCache = [];
+      snapshot.forEach((doc) => {
+        topicosCache.push(doc.id);
+      });
+      filtrarTopicos('');
+    }
+
+    function filtrarTopicos(filtro) {
+      filtro = filtro.toLowerCase();
+      listaTopicos.innerHTML = '';
+      const filtrados = topicosCache.filter(t => t.toLowerCase().includes(filtro));
+      if (filtrados.length === 0) {
+        const option = document.createElement("option");
+        option.disabled = true;
+        option.textContent = "Nenhum tópico encontrado";
+        listaTopicos.appendChild(option);
+      } else {
+        filtrados.forEach(t => {
+          const option = document.createElement("option");
+          option.value = t;
+          option.textContent = t;
+          listaTopicos.appendChild(option);
+        });
+      }
+    }
+
+    buscaTopicosInput.addEventListener('input', e => {
+      filtrarTopicos(e.target.value);
+    });
+
+    async function carregarPopulares() {
+      listaPopulares.innerHTML = "";
+      const snapshot = await db.collection("topicos").orderBy("totalComentarios", "desc").limit(5).get();
+      snapshot.forEach((doc) => {
+        const li = document.createElement("li");
+        li.textContent = `${doc.id} (${doc.data().totalComentarios} comentários)`;
+        li.onclick = () => {
+          escutarComentarios(doc.id);
+          listaTopicos.value = doc.id;
+        };
+        listaPopulares.appendChild(li);
+      });
+    }
+
+    function escutarComentarios(topico) {
+      if (unsubscribeComentarios) unsubscribeComentarios();
+
+      topicoAtual = topico;
+      tituloTopico.textContent = `Tópico: ${topicoAtual}`;
+      comentariosDiv.innerHTML = "Carregando comentários...";
+
+      const ref = db.collection("topicos").doc(topicoAtual);
+
+      unsubscribeComentarios = ref.onSnapshot((doc) => {
+        if (doc.exists) {
+          const dados = doc.data();
+          comentariosDiv.innerHTML = "";
+
+          if (dados.comentarios && dados.comentarios.length > 0) {
+            const comentariosOrdenados = dados.comentarios.slice().sort((a, b) => {
+              const dataA = a.criadoEm ? new Date(a.criadoEm) : new Date(0);
+              const dataB = b.criadoEm ? new Date(b.criadoEm) : new Date(0);
+              return dataA - dataB;
+            });
+
+            comentariosOrdenados.forEach(({ texto, autor }) => {
+              const div = document.createElement("div");
+              div.classList.add("comentario");
+
+              const autorSpan = document.createElement("div");
+              autorSpan.classList.add("autor");
+              autorSpan.textContent = autor || "Anônimo";
+
+              const textoSpan = document.createElement("div");
+              textoSpan.textContent = texto;
+
+              div.appendChild(autorSpan);
+              div.appendChild(textoSpan);
+
+              comentariosDiv.appendChild(div);
+            });
+
+            comentariosDiv.scrollTop = comentariosDiv.scrollHeight;
+          } else {
+            comentariosDiv.textContent = "Nenhum comentário ainda. Seja o primeiro!";
+          }
+        } else {
+          comentariosDiv.textContent = "Tópico não encontrado.";
+        }
+      });
+    }
+
+    async function adicionarComentario(event) {
+      event.preventDefault();
+      if (!topicoAtual) {
+        alert("Selecione um tópico antes de enviar um comentário.");
+        return;
+      }
+      const texto = comentarioInput.value.trim();
+      if (!texto) {
+        alert("Digite seu comentário antes de enviar.");
+        return;
+      }
+
+      const novoComentario = {
+        texto,
+        autor: nomeUsuario,
+        criadoEm: new Date(),
+      };
+
+      const ref = db.collection("topicos").doc(topicoAtual);
+      const doc = await ref.get();
+
+      if (!doc.exists) {
+        alert("Erro: tópico não existe mais.");
+        return;
+      }
+
+      const dados = doc.data();
+      const comentarios = dados.comentarios || [];
+      comentarios.push(novoComentario);
+
+      await ref.update({
+        comentarios: comentarios,
+        totalComentarios: comentarios.length,
+      });
+
+      comentarioInput.value = "";
+      carregarPopulares();
+    }
+
+    btnAdicionarTopico.onclick = adicionarTopico;
+    listaTopicos.onchange = () => {
+      escutarComentarios(listaTopicos.value);
+    };
+    formComentario.addEventListener("submit", adicionarComentario);
+
+    carregarTopicos();
+    carregarPopulares();
+  </script>
+</body>
+</html>

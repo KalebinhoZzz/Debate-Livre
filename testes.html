@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Imagem Flutuando</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #111;
+      overflow: hidden;
+    }
+
+    #flutuante {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      transition: transform 3s ease-in-out;
+      will-change: transform;
+    }
+  </style>
+</head>
+<body>
+
+  <img id="flutuante" src="https://via.placeholder.com/100" alt="Imagem Flutuante">
+
+  <script>
+    const img = document.getElementById('flutuante');
+
+    function moverAleatoriamente() {
+      const maxX = window.innerWidth - img.clientWidth;
+      const maxY = window.innerHeight - img.clientHeight;
+      
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      img.style.transform = `translate(${randomX}px, ${randomY}px)`;
+    }
+
+    setInterval(moverAleatoriamente, 3000); // a cada 3 segundos
+  </script>
+
+</body>
+</html>

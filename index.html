@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Debate Livre - Landing Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <style>
+    body {
+      overflow: hidden;
+      margin: 0;
+      padding: 10px 50px;
+      font-family: 'Orbitron', 'Poppins', sans-serif;
+      background: linear-gradient(90deg, #000000, #150023);
+      color: white;
+      background-size: 200% 200%;
+      animation: moverGradiente 8s ease infinite;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      background-color: rgba(130, 130, 130, 0.151);
+      border-radius: 50px;
+      margin-top: 10px;
+      margin-bottom: 0;
+    }
+
+    .navbar .logo {
+      margin-left: 10px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .navbar nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+      font-family: 'Poppins', sans-serif;
+      font-size: 20px;
+    }
+
+    .navbar .btn {
+      background-color: #ff477e;
+      padding: 10px 20px;
+      border-radius: 30px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .navbar .btn:hover {
+      background-color: #ff2c6d;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0px 40px;
+      min-height: calc(100vh - 80px);
+      box-sizing: border-box;
+    }
+
+    .hero .text {
+      max-width: 50%;
+      /* animation: flutuar 10s reverse infinite; */
+    }
+
+    .hero h1 {
+      font-size: 75px;
+      margin-bottom: 20px;
+      margin-top: 0;
+      line-height: 1;
+      font-weight: lighter;
+    }
+
+    .hero p {
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .hero .btn {
+      background-color: #ffffff;
+      color: #000000;
+      padding: 15px 30px;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .hero .btn:hover {
+      background-color: #e4e4e4;
+    }
+
+    .hero .image {
+      width: 400px;
+      max-width: 45%;
+      padding: 20px;
+    }
+
+    .hero .image img {
+      width: 100%;
+      max-width: 450px;
+      margin-top: 0;
+      /* animation: flutuar 10s linear infinite; */
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    .hero .text,
+    .hero .image {
+      max-width: 100%;
+    }
+
+    .gradiente {
+      background: linear-gradient(90deg, #9d00ff, #ff5fd7);
+      background-clip: text;
+      color: transparent;
+      font-weight: bold;
+
+      text-shadow: 0 0 100px #9d00ff43, 0 0 190px #ff5fd734;
+    }
+
+    @keyframes moverGradiente {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+    
+    @keyframes flutuar {
+      0%   { transform: translate(0px, 0px); }
+      25%  { transform: translate(5px, -5px); }
+      50%  { transform: translate(0px, -10px); }
+      75%  { transform: translate(-5px, -5px); }
+      100% { transform: translate(0px, 0px); }
+    }
+
+    .flutuante {
+      /* width: 450px; */
+      position: relative;
+    }
+
+  </style>
+</head>
+<body>
+  <div style="padding-right: 40px; padding-left: 40px;">
+    <header class="navbar">
+      <div class="logo">( •̀ ω •́ )✧</div>
+      <nav>
+        <a href="#">Sobre</a>
+        <a href="#">Funcionalidades</a>
+        <a href="#">Contato</a>
+      </nav>
+      <a class="btn" href="login.html">Entrar</a>
+    </header>
+  </div>
+  <section class="hero">
+    <div class="text">
+      <h1>Participe de <span class="gradiente">Debates</span> <br><span class="gradiente">Reais</span> e Relevantes</h1>
+      <p>
+        Nossa plataforma permite que <span class="gradiente">qualquer pessoa</span> crie tópicos, compartilhe ideias
+        e explore <br> pontos de vista de maneira <span class="gradiente">respeitosa e construtiva</span>.
+      </p>
+      <a class="btn" href="debate.html">Começar Agora</a>
+    </div>
+    <div class="image">
+      <img src="debate.png" alt="Ilustração de debate" style="max-width: 100%; height: auto;" class="flutuante" />
+    </div>
+    <script>
+      const flutuantes = document.querySelectorAll('.flutuante, .hero');
+
+      flutuantes.forEach((el, i) => {
+        let angle = Math.random() * Math.PI * 2; // cada um com ângulo inicial diferente
+        const speed = 0.01 + Math.random() * 0.01; // velocidade levemente diferente
+        const amplitude = 5 + Math.random() * 3;   // variação do movimento
+
+        function animar() {
+          angle += speed;
+          const x = Math.sin(angle) * amplitude;
+          const y = Math.cos(angle * 1.5) * amplitude;
+          el.style.transform = `translate(${x}px, ${y}px)`;
+          requestAnimationFrame(animar);
+        }
+
+        animar();
+      });
+    </script>
+  </section>
+</body>
+</html>
